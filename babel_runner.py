@@ -151,7 +151,7 @@ def compile_js_catalog(pofile: Path) -> None:
     )
     jsfile.write_text(
         f"// {DOMAIN} translations for {pofile.parents[1].name}\n"
-        f"// prevent overriding default Sphinx plural rules"
+        f"// prevent overriding default Sphinx plural rules\n"
         "const previousPlural = Documentation.PLURAL_EXPR;\n"
         f"Documentation.addTranslations({serialized});\n"
         "Documentation.PLURAL_EXPR = previousPlural;\n",
