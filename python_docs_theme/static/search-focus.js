@@ -8,14 +8,20 @@ function isInputFocused() {
 }
 
 document.addEventListener('keydown', function(event) {
-  if (event.key === '/') {
-    if (!isInputFocused()) {
-      // Prevent "/" from being entered in the search box
-      event.preventDefault();
+  if (event.key !== '/' || isInputFocused()) {
+    return;
+  }
 
-      // Set the focus on the search box
-      const searchBox = document.getElementById('search-box');
+  // The mobile and desktop search forms are visible at different widths.
+  const searchBoxes = document.querySelectorAll(
+    '.nav-content .search input[type="search"], .inline-search input[type="search"]'
+  );
+  for (const searchBox of searchBoxes) {
+    if (searchBox.getClientRects().length) {
+      // Prevent "/" from being entered in the search box.
+      event.preventDefault();
       searchBox.focus();
+      break;
     }
   }
 });
