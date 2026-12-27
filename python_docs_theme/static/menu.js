@@ -3,7 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
     // Make tables responsive by wrapping them in a div and making them scrollable
     const tables = document.querySelectorAll("table.docutils")
     tables.forEach(function(table){
-        table.outerHTML = '<div class="responsive-table__container">' + table.outerHTML + "</div>"
+        const container = document.createElement("div")
+        container.className = "responsive-table__container"
+        table.replaceWith(container)
+        container.appendChild(table)
     })
 
     const togglerInput = document.querySelector(".toggler__input")
